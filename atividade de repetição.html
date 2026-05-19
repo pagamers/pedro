@@ -1,0 +1,41 @@
+<html>
+<head>
+    <title>atividade de repetição</title>
+</head>
+<body>
+    <h1>Login</h1>
+    <p>oi novo usuario a empresa deu pra voce um nome de usuario e senha predefinidos</p>
+    <p>nome de usuario: usuariodoaplicativo67</p>
+    <p>senha: 1234</p>
+    <p>por favor utilizar porquê do contrario o login  sera fechado</p>
+    <input type = "text" id = "user" placeholder = "Digite seu nome de usuario">
+    <input type = "password" id = "senha" placeholder = "digite sua senha">
+    <button onclick = "login()">Login</button>
+    <div id = "mensagem"></div>
+    <script>
+        let tentativas = 0;
+        function login() {
+            let user = document.getElementById("user").value;
+            let senha = document.getElementById("senha").value;
+            tentativas++
+            if (user === "usuariodoaplicativo67" && senha === "1234") {
+                document.getElementById("mensagem").innerHTML = "Login feito";
+            } else if (tentativas >= 3) {
+                document.getElementById("mensagem").innerHTML = "Login bloqueado pela segurança da conta, voce não é o dono da conta!!";
+            }else if (user === "" || senha === "") {
+                document.getElementById("mensagem").innerHTML = "Por favor, preencha todos os campos.";
+            } else {
+                document.getElementById("mensagem").innerHTML = "login falhou, confira seu nome de usuario e senha.";
+                document.getElementById("user").value = "";
+                document.getElementById("senha").value = "";
+            }
+        }
+   
+    </script>
+</body>
+</html>
+        
+             
+    </script>
+</body>
+</html>
